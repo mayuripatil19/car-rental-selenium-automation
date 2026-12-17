@@ -1,0 +1,33 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>com.mayuripatil</groupId><artifactId>car-rental-selenium-automation</artifactId><version>1.0.0</version>
+ <properties>
+  <maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  <selenium.version>4.27.0</selenium.version><junit.version>5.11.4</junit.version>
+  <testng.version>7.10.2</testng.version><groovy.version>4.0.24</groovy.version><spock.version>2.4-M6-groovy-4.0</spock.version>
+ </properties>
+ <dependencies>
+  <dependency><groupId>org.seleniumhq.selenium</groupId><artifactId>selenium-java</artifactId><version>${selenium.version}</version></dependency>
+  <dependency><groupId>io.github.bonigarcia</groupId><artifactId>webdrivermanager</artifactId><version>5.9.2</version></dependency>
+  <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope></dependency>
+  <dependency><groupId>org.testng</groupId><artifactId>testng</artifactId><version>${testng.version}</version><scope>test</scope></dependency>
+  <dependency><groupId>org.apache.groovy</groupId><artifactId>groovy</artifactId><version>${groovy.version}</version><scope>test</scope></dependency>
+  <dependency><groupId>org.spockframework</groupId><artifactId>spock-core</artifactId><version>${spock.version}</version><scope>test</scope></dependency>
+ </dependencies>
+ <build>
+  <plugins>
+   <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version><configuration><release>17</release></configuration></plugin>
+   <plugin><groupId>org.codehaus.gmavenplus</groupId><artifactId>gmavenplus-plugin</artifactId><version>3.0.2</version><executions><execution><goals><goal>addTestSources</goal><goal>compileTests</goal></goals></execution></executions></plugin>
+   <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version><configuration><includes><include>**/*JUnitTest.java</include><include>**/*Spec.*</include></includes><systemPropertyVariables><headless>${headless}</headless></systemPropertyVariables></configuration></plugin>
+  </plugins>
+ </build>
+ <profiles>
+  <profile><id>testng</id><build><plugins>
+   <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version>
+    <configuration><includes><include>**/*TestNGTest.java</include></includes><systemPropertyVariables><headless>${headless}</headless></systemPropertyVariables></configuration>
+    <dependencies><dependency><groupId>org.apache.maven.surefire</groupId><artifactId>surefire-testng</artifactId><version>3.5.2</version></dependency></dependencies>
+   </plugin>
+  </plugins></build></profile>
+ </profiles>
+</project>

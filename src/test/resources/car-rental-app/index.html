@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveEasy | Car Rental Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172033}
+header{background:#142b4a;color:white;padding:22px max(6%,calc((100% - 960px)/2))}
+header h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#d5e2f2}
+main{max-width:760px;margin:36px auto;padding:0 18px}.panel{background:white;border-radius:14px;padding:28px;box-shadow:0 8px 28px #10294a12}
+h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+.field{margin-bottom:17px}button{border:0;background:#1769aa;color:white;border-radius:7px;padding:13px 22px;font-weight:700;cursor:pointer}
+#confirmation,#validationMessage{display:none;margin-top:18px;padding:14px;border-radius:8px}
+#confirmation{background:#e7f8ee;color:#17633a}#validationMessage{background:#fff1e8;color:#9b3d12}
+footer{text-align:center;color:#667085;font-size:12px;padding:18px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:20px}}
+</style></head>
+<body>
+<header><h1>DriveEasy Car Rentals</h1><p>Car rental booking demo for UI automation practice</p></header>
+<main><section class="panel"><h2>Book your car</h2><p>Enter your details to submit a demo booking request.</p>
+<form id="bookingForm" novalidate>
+<div class="field"><label for="renterName">Full name</label><input id="renterName" placeholder="Enter full name"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="name@example.com"></div>
+<div class="field"><label for="carType">Car category</label><select id="carType"><option value="">Select a car</option><option>Hatchback</option><option>Sedan</option><option>SUV</option></select></div>
+<div class="grid">
+<div class="field"><label for="pickupDate">Pickup date</label><input id="pickupDate" type="date"></div>
+<div class="field"><label for="returnDate">Return date</label><input id="returnDate" type="date"></div>
+</div><button id="bookButton" type="submit">Submit booking</button></form>
+<div id="validationMessage" role="alert"></div><div id="confirmation" role="status"></div>
+</section></main><footer>Portfolio demo only — no real booking or payment is made.</footer>
+<script>
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('renterName').value.trim();
+const email=document.getElementById('email').value.trim();
+const car=document.getElementById('carType').value;
+const pickup=document.getElementById('pickupDate').value;
+const returns=document.getElementById('returnDate').value;
+const v=document.getElementById('validationMessage'),c=document.getElementById('confirmation');
+v.style.display='none';c.style.display='none';
+if(!name||!email||!car||!pickup||!returns){v.textContent='Please complete all required fields.';v.style.display='block';return;}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){v.textContent='Please enter a valid email address.';v.style.display='block';return;}
+if(new Date(returns)<=new Date(pickup)){v.textContent='Return date must be after pickup date.';v.style.display='block';return;}
+c.textContent='Booking request received for '+name+' — '+car+'.';c.style.display='block';
+});
+</script></body></html>
